@@ -51,16 +51,14 @@ Reason: Limits the referrer information sent to other sites while allowing inter
 ```
 Content-Security-Policy (CSP)
 ```
-http
-Copy code
-default-src 'self';
-script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
-style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
-font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
-img-src 'self' data: https:;
-object-src 'none';
-base-uri 'self';
-Restricts all resources to trusted sources.
+  default-src 'self'; 
+  connect-src 'self' https://api.github.com; 
+  script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; 
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; 
+  font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; 
+  img-src 'self' data: https:; 
+  object-src 'none'; 
+  base-uri 'self';
 ```
 Inline scripts/styles are protected using SRI hashes.
 
