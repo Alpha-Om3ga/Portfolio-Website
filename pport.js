@@ -77,13 +77,46 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =====================================
      GitHub Projects Fetch + Modal
   ====================================== */
+  const username = "Alpha-Om3ga";
+
+  async function fetchRepoTopics(owner, repo) {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/topics`, {
+      headers: { Accept: "application/vnd.github.mercy-preview+json" }
+    });
+    const data = await res.json();
+    return data.names || [];
+  }
+
+  async function fetchRepoContents(owner, repo, path = "") {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`);
+    const data = await res.json();
+    return Array.isArray(data)
+      ? data.map(item => ({ name: item.name, type: item.type, path: item.path }))
+      : [];
+  }
+
+  async function fetchRepoThumbnail(owner, repo) {
+    const baseUrl = `https://raw.githubusercontent.com/${owner}/${repo}/main/Diagrams/Network_Topology`;
+    const extensions = [".jpg", ".png"];
+    for (const ext of extensions) {
+      const url = baseUrl + ext;
+      try {
+        const res = await fetch(url, { method: "HEAD" });
+        if (res.ok) return url;
+      } catch (e) {
+        console.warn("Thumbnail check failed for", url);
+      }
+    }
+    return null;
+  }
+
   async function loadRepos() {
-    const username = "Alpha-Om3ga";
     try {
-      const res = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=5`);
+      const res = await fetch(`https://api.github.com/users/${username}/repos?sort=created&direction=desc&per_page=5`);
       const repos = await res.json();
       const list = document.getElementById("project-list");
       list.innerHTML = "";
+
       repos.forEach(repo => {
         const card = document.createElement("div");
         card.className = "project-card";
@@ -91,24 +124,38 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3>${repo.name}</h3>
           <p>${repo.description || "No description available."}</p>
         `;
-        card.addEventListener("click", () => {
+
+        card.addEventListener("click", async () => {
+          const topics = await fetchRepoTopics(username, repo.name);
+          const contents = await fetchRepoContents(username, repo.name);
+          const thumbnail = await fetchRepoThumbnail(username, repo.name);
+
+          const filesList = contents.map(item => `<li>${item.type}: ${item.name}</li>`).join("");
+          const thumbnailHtml = thumbnail ? `<img src="${thumbnail}" alt="Network Topology" style="max-width:100%; margin:15px 0; border-radius:8px;" />` : "";
+
           document.getElementById("modal-body").innerHTML = `
             <h2>${repo.name}</h2>
             <p>${repo.description || "No description available."}</p>
+            <p><strong>Created:</strong> ${new Date(repo.created_at).toLocaleDateString()}</p>
             <p><strong>Last updated:</strong> ${new Date(repo.updated_at).toLocaleDateString()}</p>
+            <p><strong>Topics:</strong> ${topics.join(", ") || "None"}</p>
+            ${thumbnailHtml}
+            <p><strong>Files:</strong></p>
+            <ul>${filesList}</ul>
             <a href="${repo.html_url}" target="_blank">View on GitHub</a>
           `;
           document.getElementById("project-modal").classList.add("show");
         });
+
         list.appendChild(card);
       });
     } catch (e) {
       console.error("Failed to load repos", e);
     }
   }
+
   loadRepos();
 
-  /* Modal Close Logic */
   const modal = document.getElementById("project-modal");
   const modalClose = document.getElementById("modal-close");
 
@@ -117,22 +164,9 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("show"); });
 
   /* =====================================
-     Back to Top Button
-  ====================================== */
-  const backToTop = document.getElementById("back-to-top");
-
-  window.addEventListener("scroll", () => {
-    backToTop.classList.toggle("show", window.scrollY > 200);
-  });
-
-  backToTop.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  /* =====================================
      Section Glow Dividers
   ====================================== */
-  const sectionsWithDividers = Array.from(sections).slice(1); // skip first section
+  const sectionsWithDividers = Array.from(sections).slice(1);
   window.addEventListener("scroll", () => {
     const scrollY = window.scrollY + window.innerHeight / 2;
     sectionsWithDividers.forEach(section => {
@@ -141,5 +175,59 @@ document.addEventListener("DOMContentLoaded", () => {
       section.classList.toggle("divider-active", scrollY >= sectionTop && scrollY < sectionBottom);
     });
   });
+
+/* =====================================
+   NOC/SOC Tab Toggle (Resume + About Me)
+===================================== */  
+const nocTab = document.getElementById('noc-tab');
+const socTab = document.getElementById('soc-tab');
+const nocResume = document.getElementById('noc-resume');
+const socResume = document.getElementById('soc-resume');
+const aboutNoc = document.getElementById('about-noc');
+const aboutSoc = document.getElementById('about-soc');
+
+nocTab.addEventListener('click', () => {
+  // Show NOC, hide SOC
+  nocResume.style.display = 'block';
+  socResume.style.display = 'none';
+  aboutNoc.style.display = 'block';
+  aboutSoc.style.display = 'none';
+
+  nocTab.classList.add('active');
+  socTab.classList.remove('active');
+});
+
+socTab.addEventListener('click', () => {
+  // Show SOC, hide NOC
+  socResume.style.display = 'block';
+  nocResume.style.display = 'none';
+  aboutSoc.style.display = 'block';
+  aboutNoc.style.display = 'none';
+
+  socTab.classList.add('active');
+  nocTab.classList.remove('active');
+});
+
+
+
+
+  /* =====================================
+     Back to Top Button
+  ====================================== */
+  const backToTopButton = document.getElementById('back-to-top');
+
+  if (backToTopButton) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopButton.classList.add('show');
+      } else {
+        backToTopButton.classList.remove('show');
+      }
+    });
+
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
 });

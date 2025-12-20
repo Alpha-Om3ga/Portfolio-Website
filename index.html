@@ -6,53 +6,81 @@
   <title>Ryan Wiseman – IT Professional</title>
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" 
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Inter:wght@400;600&display=swap" 
+        crossorigin="anonymous">
 
   <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
+        integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" 
+        crossorigin="anonymous">
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="pport.css?v=1.4" />
+  <link rel="stylesheet" href="pport.css?v=2.0" />
 </head>
 <body>
   <!-- Particles Background -->
   <div id="particles-js"></div>
 
   <!-- Header / Navigation -->
-<header>
-  <div class="logo">Ryan Wiseman</div>
-  <nav>
-    <a href="#home" class="active">Home</a>
-    <a href="#about">About Me</a>
-    <a href="#resume">Resume</a>
-    <a href="#projects">Projects</a>
+  <header>
+    <div class="logo">Ryan Wiseman</div>
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#resume">Resume</a>
+      <a href="#projects">Projects</a>
 
-    <!-- Resume Dropdown -->
-    <div class="download-resume-dropdown">
-      <button class="download-btn">Download Resume <i class="fas fa-caret-down"></i></button>
-      <div class="dropdown-content">
-        <a href="./Resume.Designed.Public.pdf" target="_blank">Designed Resume</a>
-        <a href="./Resume.ATS.Public.pdf" target="_blank">ATS Resume</a>
-      </div>
+      <!-- Resume Dropdown -->
+<div class="download-resume-dropdown">
+  <button class="download-btn"> Downloads <i class="fas fa-caret-down"></i> </button>
+  <div class="dropdown-content">
+
+    <!-- NOC folder -->
+    <div class="dropdown-subfolder">
+      <span class="folder-title">NOC</span>
+      <a href="./NOC_Resume_ATS_Public.pdf" target="_blank">ATS Resume</a>
+      <a href="./NOC_Resume_Designed_Public.pdf" target="_blank">Designed Resume</a>
     </div>
 
-  </nav>
-</header>
+    <!-- SOC folder -->
+    <div class="dropdown-subfolder">
+      <span class="folder-title">SOC</span>
+      <a href="./SOC_Resume_ATS_Public.pdf" target="_blank">ATS Resume</a>
+      <a href="./SOC_Resume_Designed_Public.pdf" target="_blank">Designed Resume</a>
+    </div>
+  </div>
+</div>
+    </nav>
+  </header>
 
   <!-- Landing Section -->
   <section1 id="home">
     <div class="landing">
       <div class="landing-content">
         <div class="portrait"></div>
-        <h1 class="glitch-title">IT Professional</h1>
+        <h2 class="glitch-title">Aspiring NOC | SOC Analyst</h2>		
+		<h3>Building hands-on cybersecurity and network operations skills through labs, simulations, and certifications</h3>
       </div>
     </div>
   </section1>
-
+  <!-- About Me Section -->
 <section id="about" class="about-me">
-  <h2>About Me</h2>
+  <div class="resume-tabs career-tabs">
+  <button id="noc-tab" class="active">
+    🖧 NOC Track
+    <span class="tab-subtitle">Network Monitoring & Operations</span>
+  </button>
 
-  <!-- Floating shapes container -->
+  <button id="soc-tab">
+    🛡 SOC Track
+    <span class="tab-subtitle">Security Monitoring & Threat Analysis</span>
+  </button>
+</div>
+
+  <h2>About Me</h2>
+    <!-- Floating shapes container -->
   <div class="floating-shapes">
     <div class="shape shape-1"></div>
     <div class="shape shape-2"></div>
@@ -60,99 +88,228 @@
   </div>
 
   <div class="about-container">
-    <div class="about-image">
+    <figure class="about-image">
       <img src="./images/Ryan1.jpeg" alt="Ryan Wiseman Portrait">
-    </div>
+    </figure>
+
     <div class="about-text">
-      <p>Hi, my name is Ryan Wiseman, and I grew up in Jonesboro, AR. I served in the United States Marine Corps as an infantryman with the 2nd Battalion, 1st Marines, Echo Company.</p>
-      <p>After completing my service, I pursued my passion for technology, earning a Bachelor’s degree in Computer Information Technology from Arkansas State University in 2020. I began my IT career as a Pharmacy Informatics Technician at St. Bernard's Medical Center and later transitioned to the Service Desk, where I have been honing my technical skills and supporting users ever since.</p>
-      <p>I am currently focused on expanding my expertise in networking, aiming to grow professionally while leveraging my IT experience and problem-solving skills.</p>
+      <!-- NOC Version -->
+      <div id="about-noc">
+        <p>Hi, I’m Ryan Wiseman, an IT and networking professional from Jonesboro, Arkansas. I served in the U.S. Marine Corps as an infantryman with Echo Company, 2nd Battalion, 1st Marines, where I developed leadership, discipline, and structured problem-solving skills.</p>
+        <p>I earned a Bachelor’s in Computer Information Technology from Arkansas State University and have four years of experience supporting healthcare IT systems. I have a strong foundation in networking concepts, endpoint connectivity, and troubleshooting, reinforced through Cisco lab simulations and Packet Tracer exercises. CCNA and Network+ certified, with CCNP in progress, I’m passionate about optimizing network performance, improving reliability, and solving technical challenges.</p>
+        <p>I’m seeking NOC roles where my disciplined troubleshooting, operational awareness, and networking knowledge can support uptime, performance, and reliability.</p>
+      </div>
+
+      <!-- SOC Version -->
+      <div id="about-soc" style="display:none;">
+        <p>Hi, I’m Ryan Wiseman, an IT and networking professional from Jonesboro, Arkansas. My service in the U.S. Marine Corps as an infantryman with Echo Company, 2nd Battalion, 1st Marines taught me leadership, discipline, and structured problem-solving—skills I apply to IT challenges.</p>
+        <p>I hold a Bachelor’s in Computer Information Technology from Arkansas State University and have four years of experience supporting healthcare IT environments. My networking and security knowledge is grounded in theory, simulations, and Cisco Packet Tracer labs. CCNA and Security+ certified, and currently pursuing CySA+, I’m building skills in security monitoring, log analysis, and incident response workflows.</p>
+        <p>I’m seeking SOC Analyst roles where strong networking fundamentals and disciplined analysis contribute to effective threat detection and response.</p>
+      </div>
     </div>
   </div>
 </section>
 
+
   <!-- Resume Section -->
   <section id="resume">
-    <h2>Work Experience</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <h3>Service Desk Technician II – St. Bernard’s Medical Center</h3>
-        <span>Nov 2021 – Present | Jonesboro, AR</span>
-        <p>Managed Active Directory: created/updated users, groups, and organizational units.<br>
-			Deployed and maintained computers, laptops, tablets, printers, and virtual machines (Citrix/Horizon/Wyse Management Suite). <br>
-			Installed and updated software/hardware, ensuring system compliance and performance. <br>
-			Built and deployed kiosk systems (e.g., gym sign-up, security monitoring).<br>
-			Provided hardware/software troubleshooting through Zendesk and Jira; received multiple “bravos” for exceptional service.<br>
-			Performed network troubleshooting (Layer 1) and collaborated with the networking team for Layer 2 issues.<br>
-			Helped manage IT inventory: created purchase orders, tracked software licenses, IP addresses, and updated asset records.<br>
-			Assisted with EMR integration: linked scan stations, enabled user access, and configured PIN verification.<br>
-			Trained new employees and led team IT projects to improve efficiency.
-		</p>
-      </div>
-      <div class="timeline-item">
-        <h3>Pharmacy Informatics – St. Bernard’s Medical Center</h3>
-        <span>Mar 2020 – Nov 2021 | Jonesboro, AR</span>
-        <p>Maintained Meditech database using SQL and MAGIC programming.<br>
-			Created SQL reports and implemented custom rules for drug ordering workflows.<br>
-			Updated and validated National Drug Code (NDC) data to ensure compliance and accuracy.<br>
-			Installed and updated hardware/software across medical systems.<br>
-			Monitored and deployed security measures: IP cameras, Omnicell access controls, and thermal sensors for drug storage.<br>
-			Conducted compliance checks to ensure medications were properly stored, secured, and labeled per pharmaceutical regulations.<br>
-			Tracked and managed Omnicell inventory levels to support pharmacy operations.<br>
-		</p>
-      </div>
-      <div class="timeline-item">
-        <h3>Technician – Dish Network</h3>
-        <span>2019 | Jonesboro, AR</span>
-        <p>Installed and configured satellite systems; triangulated and aligned dishes for optimal reception.<br>
-			Ran network and coaxial cables through residential/commercial properties, performing custom cable drops when required.<br>
-			Educated customers on system use and provided post-installation support.<br>
-			Documented work performed per purchase order requirements.<br>
-			Maintained workflow efficiency to meet scheduled appointments.<br>
-			Managed van inventory and performed preventive maintenance on work vehicle.<br>
-		<p>
-      </div>
-      <div class="timeline-item">
-        <h3>Infantryman – U.S. Marine Corps</h3>
-        <span>2007 – 2011 | Camp Pendleton, CA</span>
-        <p><h4>Operation Enduring Freedom (Afghanistan) – Training NCO / Company Driver (2010–2011)</h4><br>
+<!-- NOC Resume Content -->
+<div id="noc-resume" class="resume-content">
+	<h2>Work Experience</h2>
+  <div class="timeline">
 
-			Oversaw training readiness for 250+ Marines, maintaining certifications for weapons, leadership, driving, and specialty schools.<br>
-			Coordinated and scheduled training programs to ensure unit compliance and readiness.<br>
-			Maintained, operated, and transported personnel using tactical vehicles (MRAP, HUMVEE, 7-Ton).<br>
-			Enforced safety protocols and vehicle maintenance procedures.<br><br>
+    <!-- Service Desk Technician II -->
+    <article class="timeline-item">
+      <h3>Service Desk Technician II – St. Bernard’s Medical Center</h3>
+      <time>Nov 2021 – Present | Jonesboro, AR</time>
+      <ul>
+		<li>Supported enterprise endpoint and network connectivity across a healthcare environment, resolving incidents related to <strong>DNS, DHCP, IP addressing,</strong> and <strong>VPN</strong> access.</li>
+		<li>Performed initial network troubleshooting using <strong>command-line tools (ipconfig, ping, tracert, nslookup)</strong> to isolate connectivity issues.</li>
+		<li>Identified and documented <strong>network anomalies</strong> and service disruptions.</li>
+		<li>Assisted with <strong>troubleshooting layer 1 – 3 networking,</strong> including cabling, switch ports, and physical connectivity using <strong>cable testers.</strong></li>
+		<li><strong>Managed and reserved IP address allocations </strong> using <strong>SolarWinds IPAM,</strong> supporting <strong>DNS/DHCP services</strong> and <strong>network availability.</strong></li>
+		<li>Managed <strong>Active Directory </strong> users and groups to support authentication and access requirements.</li>
+		<li>Maintained accurate incident records in <strong>Zendesk</strong> and <strong>Jira</strong> while meeting <strong>SLAs</strong> and operational standards.</li>
 
-			<h4>Operation Iraqi/Enduring Freedom (Iraq) – Radio Operator (2009)</h4><br>
+      </ul>
+    </article>
 
-			Operated and maintained radio communication systems valued at $500K+ during patrols and convoys.<br>
-			Ensured continuous communication between field units and base command.<br>
-			Trained platoon members in proper operation and troubleshooting of communications equipment.<br>
-		</p>
-      </div>
-    </div>
+    <!-- Pharmacy Informatics -->
+    <article class="timeline-item">
+      <h3>Pharmacy Informatics – St. Bernard’s Medical Center</h3>
+      <time>Mar 2020 – Nov 2021 | Jonesboro, AR</time>
+      <ul>
+		<li>Maintained <strong>Meditech</strong> databases using <strong>SQL</strong> and <strong>MAGIC</strong> language.</li>
+		<li>Supported <strong>network-connected clinical systems,</strong> ensuring operational integrity in a regulated environment.</li>
+		<li>Installed/updated <strong>hardware and software</strong> in compliance with organizational regulations.</li>
+      </ul>
+    </article>
 
-    <h2>Education & Certifications</h2>
-    <div class="education-item">
-      <h3>B.S. in Computer Information Technology</h3>
-      <span>Arkansas State University | Fall 2016 – Spring 2020 | Jonesboro, AR</span>
-    </div>
-    <div class="education-item certifications">
-      <h3>Badges:</h3>
-      <a href="https://www.comptia.org/certifications/a" target="_blank"><img src="./images/aplus.png" alt="CompTIA A+" aria-label="CompTIA A+"></a>
-      <a href="https://www.comptia.org/certifications/network" target="_blank"><img src="./images/networkplus.png" alt="CompTIA Network+" aria-label="CompTIA Network+"></a>
+    <!-- Infantryman -->
+    <article class="timeline-item">
+      <h3>Infantryman – U.S. Marine Corps</h3>
+      <time>2007 – 2011 | Camp Pendleton, CA</time>
+      <p>
+    	<ul>
+        <li>Maintained and operated <strong>mission-critical communications equipment</strong> valued at <strong>$500K+.</strong></li>
+        <li>Trained team members on operational procedures and equipment use, ensuring readiness and accountability.</li>
+        <li>Developed leadership and decision-making skills under <strong>high-pressure conditions.</strong></li>
+		</ul>
+      </p>
+    </article>
+  </div>
+	<h2>Skills</h2>
+		<ul>
+			<li><strong>Networking & NOC Fundamentals:</strong> DNS, DHCP, IP addressing, subnetting, VLANs, routing & switching, LAN/WAN concepts, VPN fundamentals, basic ACL concepts</li>
+			<li><strong>Network Operations:</strong> Incident identification, outage documentation, escalation procedures, SLA awareness, change awareness</li>
+			<li><strong>Systems & Tools:</strong> Active Directory, Windows 10/11, virtual machines, Citrix/Horizon, Wyse Management Suite, Zendesk, Jira, PowerShell (basic), SQL (basic)</li>
+			<li><strong>Packet & Traffic Analysis:</strong> Wireshark (academic/lab), packet flow troubleshooting</li>
+			<li><strong>Linux:</strong> Basic command-line navigation (learning: ls, pwd, cd)</li>
+		</ul>       
+</div>
+
+
+
+<!-- SOC Resume Content -->
+<div id="soc-resume" class="resume-content" style="display:none;">
+	<h2>Work Experience</h2>
+  <div class="timeline">
+    <!-- Service Desk Technician II -->
+    <article class="timeline-item">
+      <h3>Service Desk Technician II – St. Bernard’s Medical Center</h3>
+      <time>Nov 2021 – Present | Jonesboro, AR</time>
+      <ul>
+		<li>Supported enterprise endpoint and network connectivity, resolving incidents related to <strong>DNS, DHCP, IP addressing,</strong> and <strong>VPN</strong> access.</li>
+		<li>Performed initial network troubleshooting using <strong>command-line tools (ipconfig, ping, tracert, nslookup)</strong> and documented findings for escalation to <strong>network</strong> and <strong>security teams.</strong></li>
+		<li>Identified <strong>abnormal connectivity behavior</strong> and <strong>access issues</strong>, escalating with clear technical notes to enable efficient <strong>root cause analysis.</strong></li>
+		<li>Used <strong>SolarWinds IPAM</strong> to monitor <strong>IP utilization</strong> and identify <strong>address conflicts and anomalies</strong> impacting <strong>network reliability.</strong></li>
+		<li>Administered <strong>Active Directory</strong> users, groups, and permissions to enforce <strong>authentication</strong> and <strong>access control</strong> policies.</li>
+		<li>Supported <strong>secure remote access</strong> solutions <strong>(VPN, RDP)</strong> in accordance with organizational <strong>security standards.</strong></li>
+		<li>Maintained accurate incident records in <strong>Zendesk</strong> and <strong>Jira</strong> while meeting <strong>SLAs</strong> and user satisfaction targets.</li>
+
+      </ul>
+    </article>
+
+    <!-- Pharmacy Informatics -->
+    <article class="timeline-item">
+      <h3>Pharmacy Informatics – St. Bernard’s Medical Center</h3>
+      <time>Mar 2020 – Nov 2021 | Jonesboro, AR</time>
+      <ul>
+		<li>Maintained <strong>Meditech</strong> databases using <strong>SQL</strong> and <strong>MAGIC</strong> language.</li>
+		<li>Supported <strong>network-connected clinical systems,</strong> ensuring operational integrity in a regulated environment.</li>
+		<li>Installed/updated <strong>hardware and software</strong> in compliance with organizational regulations.</li>
+      </ul>
+    </article>
+
+    <!-- Infantryman -->
+    <article class="timeline-item">
+      <h3>Infantryman – U.S. Marine Corps</h3>
+      <time>2007 – 2011 | Camp Pendleton, CA</time>
+      <p>
+    	<ul>
+        <li>Maintained and operated <strong>mission-critical communications equipment</strong> valued at <strong>$500K+.</strong></li>
+        <li>Trained team members on operational procedures and equipment use, ensuring readiness and accountability.</li>
+        <li>Developed leadership and decision-making skills under <strong>high-pressure conditions.</strong></li>
+		</ul>
+      </p>
+    </article>
 	</div>
-  </section>
+	<!-- Skills -->
+<h2>Skills</h2>
+		<ul>
+			<li><strong>Secuity & SOC Fundamentals:</strong> Incident triage concepts, alert investigation workflow, authentication & access control, VPN fundamentals, security event documentation, escalation procedures</li>
+			<li><strong>Networking:</strong> DNS, DHCP, IP addressing, VLANs, routing & switching fundamentals, LAN/WAN concepts, packet flow analysis</li>
+			<li><strong>Systems & Tools:</strong> Active Directory, Windows 10/11, virtual machines, Citrix/Horizon, Wyse Management Suite, Zendesk, Jira, PowerShell (basic), SQL (basic)</li>
+			<li><strong>Packet & Log Exposure:</strong> Wireshark (academic/lab), Windows event familiarity (coursework)</li>
+			<li><strong>Linux:</strong> Basic command-line navigation (learning: ls, pwd, cd)</li>
+		</ul>
+</div>
+
+    
 	
-<!--   <section id="download"> may use this for download files later ...
-    <h2>Download Resume</h2>
-    <div class="downloads">
-      <button class="download-btn">Word Files ▼</button>
-      <div class="dropdown-content">
-        <a href="./Resume.New.pdf" target="_blank">Designed Resume</a>
-        <a href="./Resume.ATS.pdf" target="_blank">ATS-Friendly Resume</a>
+	<br>
+	    <!-- Education & Certifications -->
+    <h2>Education & Certifications</h2>  
+
+    <!-- Degree -->
+    <div class="cert-card degree-card">
+      <div class="cert-left bordered-left">
+        <div class="ribbon">Bachelor’s of Science in Computer Information Technology</div>
+        <ul>
+          <li>Arkansas State University</li>
+          <li>2016 – 2020</li>
+          <li>Jonesboro, AR</li>
+        </ul>
+      </div>
+      <div class="cert-right">
+        <img src="./images/degree.jpg" alt="Bachelor’s Degree" />
       </div>
     </div>
-  </section> -->
+
+    <!-- Certifications -->
+    <div class="education-item certifications">
+      <h3>Certifications</h3>
+      <p>
+        You can find the certification date and expiration in my Credly transcript by clicking the following link:
+      </p>
+      <a href="https://www.credly.com/users/ryan-wiseman.2cb361a2/badges#credly"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="color: #00ffff; font-weight: 500; text-decoration: none; transition: color 1s;"
+         onmouseover="this.style.color='#a0ffff'"
+         onmouseout="this.style.color='#00ffff'">
+        View on Credly →
+      </a>
+    </div>
+
+    <!-- Certification Cards -->
+    <div class="cert-cards">
+      <!-- CompTIA -->
+      <div class="cert-card">
+        <div class="cert-left">
+          <div class="ribbon">CompTIA Certifications</div>
+          <ul>
+            <li>A+ (Core Series)</li>
+            <li>Network+ (Plus Series)</li>
+            <li>Security+ (Plus Series)</li>
+          </ul>
+        </div>
+        <div class="cert-right">
+          <img src="./images/aplus.png" alt="A+">
+          <img src="./images/networkplus.png" alt="Network+">
+          <img src="./images/splus.png" alt="Security+">
+        </div>
+      </div>
+
+      <!-- CompTIA Stackable -->
+      <div class="cert-card">
+        <div class="cert-left">
+          <div class="ribbon">CompTIA Stackable</div>
+          <ul>
+            <li>IT Operations Specialist (CIOS)</li>
+            <li>Secure Infrastructure Specialist (CSIS)</li>
+          </ul>
+        </div>
+        <div class="cert-right">
+          <img src="./images/CIOS.png" alt="CIOS">
+          <img src="./images/CSIS.png" alt="CSIS">
+        </div>
+      </div>
+
+      <!-- Cisco -->
+      <div class="cert-card">
+        <div class="cert-left">
+          <div class="ribbon">Cisco Certifications</div>
+          <ul>
+            <li>Cisco Certified Network Associate (CCNA)</li>
+          </ul>
+        </div>
+        <div class="cert-right">
+          <img src="./images/ccna_sm.jpg" alt="CCNA">
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Projects Section -->
   <section id="projects">
@@ -179,10 +336,10 @@
   <!-- Back to Top Button -->
   <button id="back-to-top" title="Back to top">↑</button>
 
-  <!-- Particles JS -->
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
-  <!-- Custom JS -->
-  <script src="pport.js?v=1.4" defer></script>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" 
+          integrity="sha384-d+UOwmNNIC7V4izkTAKSXzWhjC2GxiS9PTykO1XdOPC3nc2z65UOS7SP6QdKPA70" 
+          crossorigin="anonymous"></script>
+  <script src="pport.js?v=2.0" defer></script>
 </body>
 </html>
